@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .card {
+            width: 300px;
+            height: auto;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            font-family: sans-serif;
+            transition: transform 0.3s, box-shadow 0.3s;
+            background-color: rgb(242, 230, 214);
+            border: 1px solid #eee5dc;
+        }
+
+        .profile {
+            width: 80px;
+            border-radius: 50%;
+            margin-bottom: 10px;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 8px 16px;
+            cursor: pointer;
+            background-color: #44d886;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card" id="profileCard">
+        <img src="https://i.pinimg.com/736x/54/72/d1/5472d1b09d3d724228109d381d617326.jpg" alt="Profile"
+            class="profile">
+        <h2>Kartik Bhadane</h2>
+        <p><strong>Branch:</strong> Computer Science</p>
+
+        <div id="skills" style="display: none;">
+            <p><strong>Skills:</strong> JavaScript, HTML, CSS, Python</p>
+        </div>
+
+        <button id="toggleBtn">Show Skills</button>
+    </div>
+    <script>
+        const toggleBtn = document.getElementById('toggleBtn');
+        const skills = document.getElementById('skills');
+        toggleBtn.addEventListener('click', function () {
+
+            if (skills.style.display === "none") {
+                skills.style.display = "block";
+                toggleBtn.innerText = "Hide Skills";
+            } else {
+                skills.style.display = "none";
+                toggleBtn.innerText = "Show Skills";
+            }
+        });</script>
+</body>
+
+</html>

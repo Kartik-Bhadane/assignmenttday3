@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        
+        input[type="number"] {
+            width: 60px;
+            padding: 5px;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="cart-item">
+        <h3>IPHONE13</h3>
+        <p>Price per unit: Rupees<span id="unitPrice">50000</span></p>
+
+        <label for="quantity">Quantity:</label>
+        <input type="number" id="quantity" value="1" min="0">
+
+        <hr>
+        <h4>Total Price: Rupees<span id="totalDisplay">50000</span></h4>
+    </div>
+    <script>
+           const quantityInput = document.getElementById('quantity');
+        const unitPrice = parseFloat(document.getElementById('unitPrice').innerText);
+        const totalDisplay = document.getElementById('totalDisplay');
+
+        quantityInput.addEventListener('input', function () {
+            const quantity = parseInt(quantityInput.value);
+
+            if (quantity > 0) {
+                const total = quantity * unitPrice;
+                totalDisplay.innerText = total.toFixed(2);
+            } else {
+                totalDisplay.innerText = "0.00";
+            }
+        });</script>
+</body>
+
+</html>

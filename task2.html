@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div class="login-container">
+        <h2>Login</h2>
+        <input type="text" id="username" placeholder="Username">
+        <input type="password" id="password" placeholder="Password">
+        <button id="loginBtn">Login</button>
+
+        <p id="errorMessage" style="color: red; margin-top: 10px;"></p>
+    </div>
+    <script>const loginBtn = document.getElementById('loginBtn');
+        const errorDisplay = document.getElementById('errorMessage');
+
+        loginBtn.addEventListener('click', function () {
+            const user = document.getElementById('username').value;
+            const pass = document.getElementById('password').value;
+
+            errorDisplay.innerText = "";
+            errorDisplay.style.color = "red";
+
+            if (user === "" || pass === "") {
+                errorDisplay.innerText = "Error: All fields are required.";
+            }
+            else if (pass.length < 6) {
+                errorDisplay.innerText = "Error: Password must be at least 6 characters.";
+            }
+            else {
+                errorDisplay.style.color = "green";
+                errorDisplay.innerText = "Login successful!";
+            }
+        });</script>
+</body>
+
+</html>
